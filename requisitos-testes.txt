@@ -1,0 +1,5 @@
+# Dependências usadas apenas pelos testes.
+# Instale com: pip install -r requisitos-testes.txt
+pytest>=8.0
+jsonschema>=4.20
+requests>=2.32
