@@ -1,0 +1,44 @@
+name: Testes do Pokédex
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: ${{ matrix.suite.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - name: Testes unitários e API Flask
+            marker: 'not contrato'
+          - name: Contrato da PokéAPI
+            marker: contrato
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configurar o Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+
+      - name: Instalar dependências
+        run: python -m pip install -r requirements.txt -r requisitos-testes.txt
+
+      - name: Executar a suíte
+        env:
+          PYTEST_MARKER: ${{ matrix.suite.marker }}
+        run: python -m pytest -m "$PYTEST_MARKER" -ra
