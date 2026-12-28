@@ -73,6 +73,9 @@ pytest -m contrato
 [Ver documentação detalhada da suíte de testes](testes/README.md)
 
 
+Os testes unitários, de API Flask e de contrato com a PokéAPI rodam no [GitHub Actions](https://github.com/cogumos/pokedex-ranking-data/actions/workflows/testes.yml).
+
+
 ## >_ como executar
 
 Clone o projeto:
